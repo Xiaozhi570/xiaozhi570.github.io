@@ -157,3 +157,99 @@ body { background: #ffe9ec; }
 /* 이미지 확대 */
 #lightbox { background: rgba(80, 8, 20, .55); }
 .lb-art { background-color: #e0556a; }
+
+/* 방명록 아이콘 */
+#icon-guestbook {
+    left: calc(215 * var(--d));
+    top: calc(125 * var(--d));
+    width: calc(67 * var(--d));
+    height: calc(67 * var(--d));
+    font-size: calc(48 * var(--d));
+    line-height: 1;
+}
+
+/* 방명록 배경 */
+#guestbook-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    background: rgba(30, 50, 80, .55);
+
+    display: none;
+    align-items: center;
+    justify-content: center;
+}
+
+#guestbook-modal.open {
+    display: flex;
+}
+
+/* 방명록 상자 */
+.guestbook-box {
+    position: relative;
+    width: min(90%, 400px);
+    max-height: 85vh;
+    overflow-y: auto;
+    padding: 25px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    text-align: center;
+}
+
+/* 제목 */
+.guestbook-box h3 {
+    margin-bottom: 15px;
+}
+
+/* 닫기 버튼 */
+#guestbook-close {
+    position: absolute;
+    top: 8px;
+    right: 12px;
+    font-size: 25px;
+}
+
+/* 이름 입력 */
+#guestbook-name {
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 12px;
+    border: 1px solid var(--line);
+    color: var(--blue);
+}
+
+/* 그림판 */
+#drawing-canvas {
+    display: block;
+    width: 100%;
+    height: 220px;
+    border: 1px solid var(--line);
+    background: white;
+    touch-action: none;
+}
+
+/* 등록 버튼 */
+#guestbook-save {
+    margin-top: 12px;
+    padding: 8px 20px;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    background: #c00019;
+}
+
+/* 등록된 방명록 */
+#guestbook-list {
+    margin-top: 20px;
+}
+
+.guestbook-item {
+    padding: 12px 0;
+    border-top: 1px solid var(--line);
+}
+
+.guestbook-item img {
+    width: 100%;
+    margin-top: 8px;
+    border: 1px solid var(--line);
+}
