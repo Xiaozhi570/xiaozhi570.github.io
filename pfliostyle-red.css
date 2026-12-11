@@ -1,0 +1,159 @@
+/* 빨간색 테마 공통 */
+:root {
+    --blue: #c00019;  /*메인 컬러*/
+    --line: #ff3d52;
+    --sparkle: #ffd966;
+    --snow-line: #ff3d52;
+    --cursor: url("assets/images/christmas-cursor.png") 5 1, auto;
+}
+body { background: #ffe9ec; }
+
+/* 상단 메뉴 */
+#top-bar { background: #c00019; }
+#top-bar .lace { background-image: url("assets/images/redlace.png"); }
+
+/* 타이틀 */
+#hero { background: linear-gradient(#fff 0, #fff 52%, #ffebec 80%, #ffc4c7 100%); }
+#hero .logo, #hero .snowman { display: none; }
+#hero::after { display: none; }
+#hero::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 53%;
+    z-index: 1;
+    width: calc(258 * var(--d));
+    height: calc(168 * var(--d));
+    max-width: 92%;
+    transform: translate(-50%, -50%);
+    background: url("assets/images/christmas-logo-vector.svg") center / contain no-repeat;
+}
+
+/* About me */
+#about { background: url("assets/images/aboutpage-background.png") top center / 100% 100% no-repeat; }
+#about h2 {
+    margin-top: 20px;
+}
+/* 위쪽 프릴 */
+#about::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: -6px;
+    z-index: 3;
+    width: 100%;
+    aspect-ratio: 2258 / 250;
+    background: url("assets/images/aboutpage-redlace.png") 0 0 / 100% 100% no-repeat;
+    pointer-events: none;
+}
+
+/* 카드 둘레 장식 */
+#about::after {
+    content: "";
+    position: absolute;
+    left: calc(9 * var(--d));
+    top: calc(32 * var(--d));
+    z-index: 2;
+    width: calc(350 * var(--d));
+    aspect-ratio: 2123 / 1352;
+    background: url("assets/images/aboutpage-acc.png") 0 0 / 100% 100% no-repeat;
+    pointer-events: none;
+}
+
+/* 파란색 테마 그림 숨김 */
+.deco-usagi, .deco-stars, .profile-border, .profile-img { display: none; }
+
+/* 프로필 */
+.about-card::before {
+    content: "";
+    position: absolute;
+    left: calc(12.5 * var(--d));
+    top: calc(17 * var(--d));
+    width: calc(72 * var(--d));
+    height: calc(87.5 * var(--d));
+    background: url("assets/images/redprofileborder.png") 0 0 / 100% 100% no-repeat;
+}
+.about-card::after {
+    content: "";
+    position: absolute;
+    left: calc(20 * var(--d));
+    top: calc(22.4 * var(--d));
+    width: calc(56 * var(--d));
+    height: calc(70 * var(--d));
+    background: url("assets/images/aboutpage-character.png") 0 0 / 100% 100% no-repeat;
+}
+
+/* Work */
+#work { background: #ffe0e4 url("assets/images/workpage-redbackground.png") top center / 100% 100% no-repeat; }
+.star-strip { display: none; }
+#work::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 4;
+    width: 100%;
+    aspect-ratio: 2240 / 316;
+    background: url("assets/images/redlace-2-workpage.png") 0 0 / 100% 100% no-repeat;
+    pointer-events: none;
+}
+#work::after {
+    content: "";
+    position: absolute;
+    left: calc(12.5 * var(--d));
+    top: calc(42 * var(--d));
+    z-index: 5;
+    width: calc(37.5 * var(--d));
+    height: calc(51 * var(--d));
+    background: url("assets/images/santahat-workpage.png") 0 0 / 100% 100% no-repeat;
+    pointer-events: none;
+}
+.menu-line { background: var(--blue); }
+.art { background-color: #e0556a; }
+.arrow svg { stroke: #d6001c; }
+@keyframes twinkle-text {
+    0%, 100% {
+        color: var(--blue);
+        text-shadow: 0 0 calc(2 * var(--d)) var(--sparkle), 0 0 calc(5 * var(--d)) var(--sparkle);
+    }
+    50% {
+        color: var(--sparkle);
+        text-shadow: 0 0 1px #ff6b7d, 0 0 calc(4 * var(--d)) var(--sparkle), 0 0 calc(8 * var(--d)) var(--sparkle);
+    }
+}
+@keyframes twinkle-arrow {
+    0%, 100% { stroke: #d6001c; filter: drop-shadow(0 0 calc(2 * var(--d)) var(--sparkle)); }
+    50% {
+        stroke: var(--sparkle);
+        filter: drop-shadow(0 0 1px #ff6b7d) drop-shadow(0 0 calc(4 * var(--d)) var(--sparkle));
+    }
+}
+
+/* Contact */
+#contact { background: #ffd8dd url("assets/images/contact_red_background.png") top center / 100% 100% no-repeat; }
+.contact-title { top: calc(94 * var(--d)); }
+
+/* 아이콘 */
+.icon-btn { transition: transform .3s ease; }
+.icon-btn:hover { transform: scale(1.22); }
+.icon-btn img { visibility: hidden; transform: none !important; }
+#icon-discord {
+    left: calc(62.5 * var(--d));
+    top: calc(120.5 * var(--d));
+    width: calc(50 * var(--d));
+    height: calc(72 * var(--d));
+    background: url("assets/images/x-mas-discord.png") center / contain no-repeat;
+}
+#icon-mail {
+    left: calc(144.7 * var(--d));
+    top: calc(141.5 * var(--d));
+    width: calc(50 * var(--d));
+    height: calc(46 * var(--d));
+    background: url("assets/images/x-mas-email.png") center / contain no-repeat;
+}
+#info-discord { left: calc(87.5 * var(--d)); }
+#info-mail { left: calc(169.7 * var(--d)); }
+
+/* 이미지 확대 */
+#lightbox { background: rgba(80, 8, 20, .55); }
+.lb-art { background-color: #e0556a; }

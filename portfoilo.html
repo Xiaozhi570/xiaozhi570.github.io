@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>౨ৎ Bora's Web Portfolio ⋆.˚</title>
+    <link rel="stylesheet" href="pfliostyle.css">
+    <!--빨간색테마(크리스마스시즌 한정)-->
+    <link id="theme-red" rel="stylesheet" href="pfliostyle-red.css" disabled>
+</head>
+<body>
+
+    <!--눈내리는배경-->
+    <canvas id="snow" aria-hidden="true"></canvas>
+
+    <!--상단메뉴(선택바)-->
+    <header id="top-bar">
+        <nav>
+            <div class="theme-switch" role="group" aria-label="테마 선택">
+                <button type="button" class="theme-btn blue" data-theme="blue" aria-label="파란색 테마" title="파란색 테마"></button>
+                <button type="button" class="theme-btn red" data-theme="red" aria-label="빨간색 테마" title="빨간색 테마"></button>
+            </div>
+            <a href="#about">About</a>
+            <a href="#work">Work</a>
+            <a href="#contact">Contact</a>
+        </nav>
+        <div class="lace"></div>
+    </header>
+
+    <div id="page">
+        <!--타이틀,메인,배너-->
+        <section id="hero">
+            <img class="logo" src="assets/images/winter-logo_1.png" alt="Bora's Portfolio">
+            <img class="snowman" src="assets/images/snowman.png" alt="">
+        </section>
+
+        <!--about me(자기소개)-->
+        <section id="about">
+            <h2 class="about-title">About me</h2>
+
+            <div class="about-card"></div>
+            <img class="deco deco-usagi" src="assets/images/usagiwithstar.png" alt="">
+            <img class="deco deco-stars" src="assets/images/star.png" alt="">
+            <img class="profile-border" src="assets/images/profileborder.png" alt="">
+            <img class="profile-img" src="assets/images/profile.png" alt="프로필">
+
+            <div class="about-text">
+                <p class="name">진보라   J I N  B O    R A</p>
+                <p class="lang">사용가능  언어 :  <span>English/日本語/中文</span></p>
+                <p class="job">코딩을 디자인하는 멀티 지망생</p>
+                <p class="intro">주로  애니  일러스트  및  웹툰  활동을  하고  있습니다.<br>기초  웹사이트  디자인  및  소규모  게임  개발을  기획하고  있습니다.</p>
+                <p class="collab">협업  및  의뢰는  <a href="#contact">contact</a>를  확인해주세요.</p>
+            </div>
+        </section>
+
+        <!--Work(작품,외주)-->
+        <section id="work">
+            <div class="star-strip"></div>
+
+            <div class="work-frame">
+                <h2 class="frame-title">Work</h2>
+
+                <!--Work메인메뉴-->
+                <div class="view view-main active" data-view="main">
+                    <button type="button" class="menu-item" id="go-anime">
+                        <span class="tri">▶</span><span class="label">anime illustration</span>
+                    </button>
+                    <div class="menu-line"></div>
+                    <button type="button" class="menu-item" id="go-prog">
+                        <span class="tri">▶</span><span class="label">programming</span>
+                    </button>
+                </div>
+
+                <!--anime-illustration->이미지업로드-->
+                <div class="view view-anime" data-view="anime">
+                    <p class="sub"><span class="tri">▶</span>anime illustration</p>
+                    <button type="button" class="arrow arrow-left" id="prev" aria-label="이전 작품">
+                        <svg viewBox="0 0 10 24"><polyline points="8,2 2,12 8,22"/></svg>
+                    </button>
+                    <div class="gallery" id="gallery"></div>
+                    <button type="button" class="arrow arrow-right" id="next" aria-label="다음 작품">
+                        <svg viewBox="0 0 10 24"><polyline points="2,2 8,12 2,22"/></svg>
+                    </button>
+                </div>
+
+                <!--programming->노션안내-->
+                <div class="view view-prog" data-view="prog">
+                    <p class="sub"><span class="tri">▶</span>programming</p>
+                    <p class="notion-msg">프로그래밍  작업은  노션에서  확인  하실  수  있습니다 .</p>
+                    <a class="notion-link" href="https://www.notion.so" target="_blank" rel="noopener"><span class="tri">▶</span>노션바로가기</a>
+                </div>
+
+                <!--BACK버튼(뒤로가기)-->
+                <button type="button" class="back-btn" id="back"><span class="tri">▶</span>BACK</button>
+            </div>
+        </section>
+
+        <!--Contact(연락처)-->
+        <section id="contact">
+            <h2 class="contact-title">Contact</h2>
+
+            <button type="button" class="icon-btn" id="icon-discord" aria-label="디스코드">
+                <img src="assets/images/discord.png" alt="discord">
+            </button>
+            <button type="button" class="icon-btn" id="icon-mail" aria-label="이메일">
+                <img src="assets/images/mail.png" alt="mail">
+            </button>
+
+            <div class="info" id="info-discord">
+                <span class="info-text">fallen_kangaroo</span>
+                <button type="button" class="copy-btn" data-copy="fallen_kangaroo">복사</button>
+            </div>
+            <div class="info" id="info-mail">
+                <span class="info-text">wlsqhfk031@naver.com</span>
+                <button type="button" class="copy-btn" data-copy="wlsqhfk031@naver.com">복사</button>
+            </div>
+        </section>
+
+    </div>
+
+    <!--이미지확대 wheel -->
+    <div id="lightbox" aria-hidden="true">
+        <div class="lb-art" id="lb-art"></div>
+    </div>
+
+    <script src="pfliojs.js"></script>
+</body>
+</html>
