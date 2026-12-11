@@ -171,123 +171,59 @@ document.querySelectorAll(".copy-btn").forEach(function(btn) {
 });
 
 
-// 눈 내리기 (사이트 양옆 빈 공간과 첫 화면에만 보임)
-const snow = document.getElementById("snow");
-const ctx = snow.getContext("2d");
-const pageEl = document.getElementById("page");
-const heroEl = document.getElementById("hero");
-const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-let W = 0;
-let H = 0;
-let flakes = [];
-let raf = null;
-let time = 0;
-let snowLine = "#b8cfe8";
+// 눈 내리기
+function snowAnimation() {
+    const snow = document.getElementById("snow");
+    const ctx = snow.getContext("2d");
 
-// 테마가 바뀌면 눈 테두리색도 바뀜
-function readSnowLine() {
-    let v = getComputedStyle(document.documentElement).getPropertyValue("--snow-line").trim();
-    if (v) {
-        snowLine = v;
+    snow.width = window.innerWidth;
+    snow.height = window.innerHeight;
+
+    let flakes = [];
+
+    // 눈송이 80개 생성
+    for (let i = 0; i < 80; i++) {
+        flakes.push({
+            x: Math.random() * snow.width,
+            y: Math.random() * snow.height,
+            size: Math.random() * 3 + 1,
+            speed: Math.random() * 2 + 1
+        });
     }
-}
 
-function makeFlake(randomY) {
-    let r = 1.6 + Math.random() * 3.4;   // 눈송이 크기
-    return {
-        x: Math.random() * W,
-        y: randomY ? Math.random() * H : -r * 2,
-        r: r,
-        vy: 0.25 + r * 0.14,                  // 큰 눈일수록 조금 빠르게
-        sway: 6 + Math.random() * 14,         // 좌우 흔들림 폭
-        speed: 0.4 + Math.random() * 0.9,     // 흔들림 속도
-        phase: Math.random() * Math.PI * 2,
-        alpha: 0.65 + Math.random() * 0.35
-    };
-}
-
-function resizeSnow() {
-    let dpr = window.devicePixelRatio || 1;
-    W = window.innerWidth;
-    H = window.innerHeight;
-    snow.width = W * dpr;
-    snow.height = H * dpr;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    let count = Math.min(140, Math.round(W * H / 9000));   // 화면이 클수록 더 많이
-    while (flakes.length < count) {
-        flakes.push(makeFlake(true));
+    function draw() {
+    ctx.clearRect(0, 0, snow.width, snow.height);
+    // 테마에 따른 눈송이 테두리 색상
+    if (document.getElementById("theme-red").disabled == false) {
+        ctx.strokeStyle = "#ff3d52"; // 빨간색 테마
     }
-    flakes.length = count;
-    if (reduce) {
-        drawSnow();
+    else {
+        ctx.strokeStyle = "#b8cfe8"; // 파란색 테마
     }
-}
-
-function drawSnow() {
-    ctx.clearRect(0, 0, W, H);
-
-    // 눈이 보이는 곳 = 사이트 양옆 빈 공간 + 첫 화면 영역
-    let pr = pageEl.getBoundingClientRect();
-    let hr = heroEl.getBoundingClientRect();
-    ctx.save();
-    ctx.beginPath();
-    ctx.rect(0, 0, Math.max(0, pr.left), H);
-    ctx.rect(pr.right, 0, Math.max(0, W - pr.right), H);
-    ctx.rect(pr.left, hr.top, pr.width, hr.height);
-    ctx.clip();
-
-    ctx.lineWidth = 1;
+    ctx.lineWidth = 1.5;
     for (let i = 0; i < flakes.length; i++) {
         let f = flakes[i];
-        let x = f.x + Math.sin(time * f.speed * 0.02 + f.phase) * f.sway;
-        ctx.globalAlpha = f.alpha;
+        // 눈송이 그리기
         ctx.beginPath();
-        ctx.arc(x, f.y, f.r, 0, Math.PI * 2);
-        ctx.fillStyle = "#fff";
-        ctx.fill();
-        ctx.strokeStyle = snowLine;
-        ctx.stroke();
-    }
-    ctx.globalAlpha = 1;
-    ctx.restore();
-}
+        ctx.arc(f.x, f.y, f.size, 0, Math.PI * 2);
 
-function moveSnow() {
-    time++;
-    if (time % 20 == 0) {
-        readSnowLine();
-    }
-    for (let i = 0; i < flakes.length; i++) {
-        let f = flakes[i];
-        f.y += f.vy;
-        if (f.y - f.r > H) {
-            flakes[i] = makeFlake(false);   // 바닥에 닿으면 위에서 다시
+        ctx.fillStyle = "white";
+        ctx.fill();
+        ctx.stroke();
+        // 눈송이 이동
+        f.y += f.speed;
+        // 화면 아래로 내려가면 위에서 다시 시작
+        if (f.y > snow.height) {
+            f.y = 0;
+            f.x = Math.random() * snow.width;
         }
     }
-    drawSnow();
-    raf = requestAnimationFrame(moveSnow);
+    requestAnimationFrame(draw);
+}
+    draw();
 }
 
-window.addEventListener("resize", resizeSnow);
-
-// 다른 탭을 보고 있으면 멈춤
-document.addEventListener("visibilitychange", function() {
-    if (reduce) {
-        return;
-    }
-    if (document.hidden) {
-        cancelAnimationFrame(raf);
-        raf = null;
-    } else if (!raf) {
-        raf = requestAnimationFrame(moveSnow);
-    }
-});
-
-readSnowLine();
-resizeSnow();
-if (!reduce) {
-    raf = requestAnimationFrame(moveSnow);   // '동작 줄이기' 설정이면 멈춘 눈만 표시
-}
+snowAnimation();
 
 
 // 테마 선택 (파란색 / 빨간색)
