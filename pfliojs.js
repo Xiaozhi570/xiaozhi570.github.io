@@ -24,103 +24,106 @@ document.getElementById("go-prog").addEventListener("click", function() { showVi
 document.getElementById("back").addEventListener("click", function() { showView("main"); });
 
 
-// 갤러리 (이미지 1~3 / 4~6 번갈아 보기)
+
 const WORKS = [1, 2, 3, 4, 5, 6];
 const PER_PAGE = 3;
-const PAGES = WORKS.length / PER_PAGE;
 let page = 0;
+let zoom = 1;
 
-const gallery = document.getElementById("gallery");
-const lightbox = document.getElementById("lightbox");
-const lbArt = document.getElementById("lb-art");
+const gallery = $("#gallery");
+const lightbox = $("#lightbox");
+const lbArt = $("#lb-art");
 
 function imgPath(n) {
     return "assets/images/work/" + n + ".png";
 }
 
-// 이미지 파일이 있으면 배경으로 채우기
+// 이미지 불러오기
 function applyImage(el, n) {
-    let probe = new Image();
-    probe.onload = function() {
-        el.style.backgroundImage = "url(" + imgPath(n) + ")";
-        el.classList.add("has-img");
-    };
-    probe.src = imgPath(n);
+    let path = imgPath(n);
+
+    $("<img>").on("load", function() {
+        $(el).css("background-image", "url('" + path + "')")
+             .addClass("has-img");
+    }).attr("src", path);
 }
 
+// 갤러리 출력
 function renderGallery() {
-    gallery.innerHTML = "";
+    gallery.empty();
+
     for (let i = 0; i < PER_PAGE; i++) {
         let n = WORKS[page * PER_PAGE + i];
-        let art = document.createElement("button");
-        art.type = "button";
-        art.className = "art";
-        art.innerHTML = "<span>이미지 " + n + "</span>";
+
+        let art = $("<button>")
+            .addClass("art")
+            .html("<span>이미지 " + n + "</span>");
+
         applyImage(art, n);
-        art.addEventListener("click", function() { openLightbox(n); });
-        gallery.appendChild(art);
+        gallery.append(art);
     }
 }
 
-function movePage(step) {
-    gallery.classList.add("fade");
-    setTimeout(function() {
-        page = (page + step + PAGES) % PAGES;   // 끝에서 처음으로
-        renderGallery();
-        gallery.classList.remove("fade");
-    }, 250);
-}
-document.getElementById("prev").addEventListener("click", function() { movePage(-1); });
-document.getElementById("next").addEventListener("click", function() { movePage(1); });
+// 이미지 클릭
+gallery.on("click", ".art", function() {
+    let i = gallery.children().index(this);
+    let n = WORKS[page * PER_PAGE + i];
+    openLightbox(n);
+});
 
-
-// 이미지 확대 보기
+// 이미지 전체 보기
 function openLightbox(n) {
-    lbArt.className = "lb-art";
-    lbArt.style.backgroundImage = "";
-    lbArt.innerHTML = "<span>이미지 " + n + "</span>";
+    lbArt.removeClass("has-img")
+         .css("background-image", "none")
+         .html("<span>이미지 " + n + "</span>");
+
     applyImage(lbArt, n);
     setZoom(1);
-    lightbox.classList.add("open");
+    lightbox.addClass("open");
 }
 
+// 확대 / 축소
+function setZoom(value) {
+    zoom = Math.max(1, Math.min(4, value));
+    lbArt.css("--zoom", zoom);
+}
+
+lightbox.on("wheel", function(e) {
+    e.preventDefault();
+    setZoom(zoom * (e.originalEvent.deltaY < 0 ? 1.1 : 1 / 1.1));
+});
+
+// 더블클릭하면 원래 크기
+lbArt.on("dblclick", function() {
+    setZoom(1);
+});
+
+// 이미지 닫기
 function closeLightbox() {
-    lightbox.classList.remove("open");
+    lightbox.removeClass("open");
     setZoom(1);
 }
 
-// 마우스 휠로 확대 / 축소
-let zoom = 1;
-const ZOOM_MIN = 1;
-const ZOOM_MAX = 4;
+lightbox.on("click", function(e) {
+    if (e.target === this) closeLightbox();
+});
 
-function setZoom(z) {
-    zoom = Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, z));
-    lbArt.style.setProperty("--zoom", zoom);
+$(document).on("keydown", function(e) {
+    if (e.key === "Escape") closeLightbox();
+});
+
+// 페이지 이동
+function movePage(step) {
+    page = (page + step + 2) % 2;
+    renderGallery();
 }
 
-lightbox.addEventListener("wheel", function(event) {
-    event.preventDefault();   // 기본 스크롤 제거
-    if (event.deltaY < 0) {
-        setZoom(zoom * 1.1);
-    } else {
-        setZoom(zoom / 1.1);
-    }
-}, { passive: false });
-
-// 더블클릭하면 원래 크기로
-lbArt.addEventListener("dblclick", function() { setZoom(1); });
-
-// 어두운 바깥 부분을 누르거나 Esc를 누르면 닫기
-lightbox.addEventListener("click", function(e) {
-    if (e.target == lightbox) {
-        closeLightbox();
-    }
+$("#prev").on("click", function() {
+    movePage(-1);
 });
-document.addEventListener("keydown", function(e) {
-    if (e.key == "Escape") {
-        closeLightbox();
-    }
+
+$("#next").on("click", function() {
+    movePage(1);
 });
 
 renderGallery();
