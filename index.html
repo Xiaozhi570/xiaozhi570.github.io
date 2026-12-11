@@ -33,7 +33,7 @@
             <img class="logo" src="assets/images/winter-logo_1.png" alt="Bora's Portfolio">
             <img class="snowman" src="assets/images/snowman.png" alt="">
         </section>
-
+        
         <!--about me(자기소개)-->
         <section id="about">
             <h2 class="about-title">About me</h2>
@@ -105,6 +105,9 @@
             <button type="button" class="icon-btn" id="icon-mail" aria-label="이메일">
                 <img src="assets/images/mail.png" alt="mail">
             </button>
+            <button type="button" class="icon-btn" id="icon-guestbook" aria-label="방명록">
+                <img src="assets/images/guestbook.png" alt="guestbook">
+            </button>
 
             <div class="info" id="info-discord">
                 <span class="info-text">fallen_kangaroo</span>
@@ -117,12 +120,30 @@
         </section>
 
     </div>
+    <!--방명록 창-->
+    <div id="guestbook-modal">
+        <div class="guestbook-box">
+            <button id="guestbook-close">×</button>
+            <h3>Guestbook</h3>
+            <input type="text" id="guestbook-name"
+                placeholder="닉네임">
+            <canvas id="drawing-canvas"></canvas>
+            <button id="guestbook-save">등록</button>
+            <div id="guestbook-list"></div>
+        </div>
+    </div>
 
     <!--이미지확대 wheel -->
     <div id="lightbox" aria-hidden="true">
         <div class="lb-art" id="lb-art"></div>
     </div>
 
+    <!--jQuery불러오기-->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <!--JavaScript-->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="./pfliojs.js"></script>
+    <script src="./guestbook.js"></script>
 </body>
 </html>
