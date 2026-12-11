@@ -1,7 +1,7 @@
 
 // Supabase 연결
-const SUPABASE_URL = "여기에 프로젝트 URL";
-const SUPABASE_KEY = "여기에 Publishable key";
+const SUPABASE_URL = "https://vmmrqxvvzqylhefisggl.supabase.co/rest/v1/";
+const SUPABASE_KEY = "sb_publishable_02StJHnyHl-UmibXIi44zw__RzxGdf2";
 
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
