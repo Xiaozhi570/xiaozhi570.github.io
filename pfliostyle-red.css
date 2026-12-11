@@ -158,16 +158,6 @@ body { background: #ffe9ec; }
 #lightbox { background: rgba(80, 8, 20, .55); }
 .lb-art { background-color: #e0556a; }
 
-/* 방명록 아이콘 */
-#icon-guestbook {
-    left: calc(215 * var(--d));
-    top: calc(125 * var(--d));
-    width: calc(67 * var(--d));
-    height: calc(67 * var(--d));
-    font-size: calc(48 * var(--d));
-    line-height: 1;
-}
-
 /* 방명록 배경 */
 #guestbook-modal {
     position: fixed;
