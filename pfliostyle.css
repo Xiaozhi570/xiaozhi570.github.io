@@ -468,6 +468,16 @@ img { display: block; }
 .lb-art.has-img { background-color: transparent; box-shadow: none; }
 .lb-art.has-img span { display: none; }
 
+/* 방명록 아이콘 */
+#icon-guestbook {
+    left: calc(215 * var(--d));
+    top: calc(125 * var(--d));
+    width: calc(67 * var(--d));
+    height: calc(67 * var(--d));
+    font-size: calc(48 * var(--d));
+    line-height: 1;
+}
+
 /* 방명록 배경 */
 #guestbook-modal {
     position: fixed;
