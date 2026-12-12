@@ -1,10 +1,4 @@
-// 화면 크기에 맞게 비율 계산 (시안 가로 375px 기준)
-function setScale() {
-    let d = Math.min(document.documentElement.clientWidth / 375, window.innerHeight / 340);
-    document.documentElement.style.setProperty("--d", d + "px");
-}
-setScale();
-window.addEventListener("resize", setScale);
+// 1920 x 1020 기준의 고정 px 레이아웃을 사용하므로 화면 배율 계산은 하지 않습니다.
 
 
 // Work 화면 전환
